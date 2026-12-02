@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu tablero en 1 minuto · SailOS</title>
+<meta name="description" content="Arrastra tu Excel de lo que falta y en un minuto ves qué cliente te debe qué, con el mensaje ya escrito. Todo se procesa en tu navegador.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--blue:#105BFF;--ink:#111827;--mut:#6b7280;--bg:#faf7f0;--card:#fff;--line:#e5e7eb;--red:#dc2626;--amb:#d97706;--grn:#059669}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0}h2{font-size:22px;margin:0 0 12px}
+.lead{color:var(--mut);font-size:18px;max-width:640px}.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.drop{border:2px dashed var(--blue);border-radius:16px;padding:28px;text-align:center;cursor:pointer;background:#f3f7ff}
+.drop.on{background:#e3ecff}textarea,input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:#fff;cursor:pointer}button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:30px}
+.cl{border:1px solid var(--line);border-left:6px solid var(--grn);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.cl.r{border-left-color:var(--red)}.cl.a{border-left-color:var(--amb)}
+.cl h3{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3f4f6}
+.msg{white-space:pre-wrap;background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:10px}
+.small{font-size:13px;color:var(--mut)}.ok{color:var(--grn);font-weight:700}.hide{display:none}
+pre.prev{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;font-size:12px;overflow:auto}
+label.chk{display:flex;gap:10px;align-items:flex-start}label.chk input{width:auto;margin-top:4px}
+</style>
+</head>
+<body><div class="wrap">
+<span class="pill">Gratis · sin registro</span>
+<h1>Tu tablero en 1 minuto</h1>
+<p class="lead">Arrastra tu Excel de «lo que falta» (o pega la lista) y ve al momento qué cliente te debe qué, ordenado del más urgente al menos. Con el mensaje para cada uno ya escrito.</p>
+<p class="small">🔒 Tus datos no salen de tu ordenador: todo se procesa en tu navegador. No subimos ni guardamos nombres de clientes.</p>
+
+<div class="card">
+  <h2>1 · Tu lista</h2>
+  <div id="drop" class="drop"><b>Arrastra aquí tu Excel o CSV</b><br><span class="small">o haz clic para elegirlo · columnas: Cliente, Documento, Fecha límite (opcional: Canal)</span><input id="file" type="file" accept=".xlsx,.xls,.csv" class="hide"></div>
+  <p class="small">…o pégala (una línea por documento: <code>Cliente ; Documento ; Fecha límite</code>):</p>
+  <textarea id="paste" placeholder="Fontanería Juan ; Facturas emitidas 4T ; 20/01/2027&#10;Fontanería Juan ; Tiques de gastos ; 20/01/2027&#10;Carmen López ; Factura de la luz ; 15/01/2027"></textarea>
+  <div class="row" style="margin-top:12px">
+    <div><span class="small">Tu nombre (firma de los mensajes)</span><input id="firma" placeholder="Marta"></div>
+    <div><span class="small">Fecha que darás a tus clientes</span><input id="fecha" placeholder="jueves 9 de enero"></div>
+    <div><span class="small">Canal único donde lo quieres</span><input id="canal" placeholder="este correo / este WhatsApp / el enlace"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button id="go">Ver mi tablero</button><button class="ghost" id="demo">Probar con datos de ejemplo</button></div>
+  <p id="err" class="small" style="color:var(--red)"></p>
+</div>
+
+<div id="out" class="hide">
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>2 · Quién te debe qué</h2><p class="small">Rojo: fecha pasada · Ámbar: vence en 7 días o menos · Verde: con margen. El mensaje cambia según el momento: primer aviso, solo lo que falta, o consecuencia clara.</p><div id="board"></div></div>
+
+  <div class="card" id="datos">
+    <h2>3 · Ayúdanos a medir el sector (opcional)</h2>
+    <p>Estamos preparando el <b>Informe 2027 del perseguimiento en gestorías</b>. Si quieres, aporta tus cifras <b>anónimas</b>: solo números, nunca nombres. Esto es exactamente lo que se enviaría:</p>
+    <div class="row"><div><span class="small">Personas en el despacho</span><select id="size"><option value="">—</option><option>1</option><option>2-5</option><option>6-10</option><option>11-20</option><option>+20</option></select></div>
+    <div><span class="small">Provincia</span><input id="prov" placeholder="Girona"></div></div>
+    <pre class="prev" id="prev"></pre>
+    <label class="chk"><input type="checkbox" id="optin"> <span>Acepto aportar estas cifras anónimas a SailOS para el informe y para mejorar el producto. Puedo pedir que se borren escribiendo a team@sailos.es.</span></label>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <p>¿Quieres recibir el informe cuando salga y las plantillas de cada trimestre?</p>
+    <div class="row"><div><input id="email" type="email" placeholder="tu@despacho.es"></div><div><input id="desp" placeholder="Nombre del despacho (opcional)"></div></div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="optlead"> <span>Quiero recibir correos de SailOS (máx. 1 por semana). Me puedo dar de baja en cada correo.</span></label>
+    <div style="margin-top:12px"><button id="send">Enviar</button> <span id="sent" class="small"></span></div>
+  </div>
+
+  <div class="card" style="background:var(--blue);color:#fff;border:0">
+    <h2>¿Y si este tablero se actualizara solo?</h2>
+    <p>En SailOS tus clientes suben lo que falta desde un enlace personal, y tú ves en una pantalla quién falta y qué. Sin tocar tu A3, Holded o Sage. Buscamos despachos para un piloto gratuito con 2-3 clientes.</p>
+    <a href="mailto:team@sailos.es?subject=Piloto%20SailOS" style="color:#fff;font-weight:700">Quiero el piloto →</a>
+  </div>
+</div>
+<p class="small">SailOS · Las plantillas de mensajes son orientativas: revisa el tono y las consecuencias fiscales con tu criterio profesional.</p>
+</div>
+<script>
+// Cuando exista el backend (VM Oracle), poner aquí la URL. Vacío = no se envía nada.
+const ENDPOINT = "";
+const $ = id => document.getElementById(id);
+if(!ENDPOINT) document.addEventListener("DOMContentLoaded",()=>{$("datos").style.display="none";});
+let rows = [];
+
+const CATS = [["facturas emitidas",/emitid|venta|ingreso/],["facturas recibidas / gastos",/gasto|recibid|compra|proveedor|tique|ticket/],["extractos bancarios",/banc|extracto|cuenta/],["nóminas / seguros sociales",/n[oó]mina|seguro|ss\b|tc1|tc2|rnt/],["contratos",/contrat|alquiler|arrend/],["suministros",/luz|agua|gas|tel[eé]fono|internet|suministr/],["certificados",/certific|retenci/],["modelos / impuestos",/modelo|303|130|111|115|irpf|iva|sociedad/]];
+const cat = d => (CATS.find(([,r]) => r.test(d.toLowerCase())) || ["otros"])[0];
+
+function parseDate(v){
+  if(v==null||v==="") return null;
+  if(v instanceof Date) return v;
+  if(typeof v==="number") return new Date(Math.round((v-25569)*864e5));
+  const s=String(v).trim(); let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+  if(m){let y=+m[3]; if(y<100) y+=2000; return new Date(y,+m[2]-1,+m[1]);}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  return null;
+}
+function norm(list){
+  // list: array of objects (from sheet) or arrays
+  const out=[];
+  for(const r of list){
+    let c,d,f,ch;
+    if(Array.isArray(r)){[c,d,f,ch]=r;}
+    else{
+      const k=Object.keys(r), find=re=>{const x=k.find(z=>re.test(z.toLowerCase()));return x?r[x]:undefined;};
+      c=find(/client|nombre|empresa|raz/); d=find(/doc|falta|pendiente|concepto/); f=find(/fecha|l[ií]mite|plazo|vence/); ch=find(/canal|v[ií]a/);
+    }
+    if(!c||!d) continue;
+    out.push({c:String(c).trim(),d:String(d).trim(),f:parseDate(f),ch:ch?String(ch).trim():""});
+  }
+  return out;
+}
+function fromPaste(t){
+  return norm(t.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/\s*[;\t|]\s*/)).filter(a=>!/^cliente$/i.test(a[0])));
+}
+function readFile(file){
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{const wb=XLSX.read(e.target.result,{type:"array",cellDates:true});
+      const sh=wb.Sheets[wb.SheetNames[0]]; rows=norm(XLSX.utils.sheet_to_json(sh,{defval:""}));
+      if(!rows.length){$("err").textContent="No he encontrado columnas Cliente y Documento en la primera hoja.";return;}
+      $("err").textContent=""; $("drop").querySelector("b").textContent="✓ "+file.name+" ("+rows.length+" documentos)"; render();
+    }catch(x){$("err").textContent="No he podido leer el archivo. Prueba a guardarlo como .xlsx o .csv.";}
+  };
+  rd.readAsArrayBuffer(file);
+}
+const days = f => f ? Math.floor((new Date().setHours(0,0,0,0)-f.setHours(0,0,0,0))/864e5) : null; // >0 = retraso
+
+function message(name, docs, worst){
+  const firma=$("firma").value.trim()||"[tu nombre]", fecha=$("fecha").value.trim()||"[fecha concreta]", canal=$("canal").value.trim()||"[un solo canal]";
+  const first=name, list=docs.map((d,i)=>`${i+1}. ${d}`).join("\n");
+  if(worst!=null && worst>0)
+    return `${first}, sigo sin:\n${list}\nSi no me llega antes del ${fecha}, presentaré con lo que tengo y lo que falte irá al trimestre siguiente o tocará complementaria. ¿Te llamo 2 minutos hoy?\n${firma}`;
+  if(worst!=null && worst>=-7)
+    return `${first}, me falta solo esto:\n${list}\n¿Me lo mandas antes del ${fecha}? Con eso lo dejo cerrado.\n${firma}`;
+  return `Hola, ${first}. Para cerrar tu trimestre necesito ${docs.length===1?"esto":"estas "+docs.length+" cosas"} antes del ${fecha}:\n${list}\nMándalo por aquí: ${canal}. Si no tienes algo, dímelo y lo vemos.\n${firma}`;
+}
+
+function render(){
+  if(!rows.length) return;
+  const by={}; for(const r of rows){(by[r.c]=by[r.c]||{docs:[],worst:null,ch:new Set()}); const g=by[r.c]; g.docs.push(r.d); const dd=days(r.f); if(dd!=null) g.worst=g.worst==null?dd:Math.max(g.worst,dd); if(r.ch) g.ch.add(r.ch);}
+  const list=Object.entries(by).sort((a,b)=>(b[1].worst??-999)-(a[1].worst??-999)||b[1].docs.length-a[1].docs.length);
+  const late=list.filter(([,g])=>g.worst>0).length, soon=list.filter(([,g])=>g.worst!=null&&g.worst<=0&&g.worst>=-7).length;
+  $("kpis").innerHTML=[["Clientes con algo pendiente",list.length],["Documentos pendientes",rows.length],["Clientes con fecha pasada",late],["Vencen en 7 días",soon]].map(([t,v])=>`<div class="kpi"><b>${v}</b><span class="small">${t}</span></div>`).join("");
+  $("board").innerHTML="";
+  for(const [name,g] of list){
+    const cls=g.worst>0?"r":(g.worst!=null&&g.worst>=-7?"a":""), st=g.worst==null?"sin fecha":g.worst>0?`${g.worst} días tarde`:g.worst===0?"vence hoy":`faltan ${-g.worst} días`;
+    const el=document.createElement("div"); el.className="cl "+cls;
+    const msg=message(name,g.docs,g.worst);
+    el.innerHTML=`<h3><span></span><span class="tag"></span></h3><div class="small"></div><div class="msg"></div><button class="ghost" style="margin-top:8px">Copiar mensaje</button>`;
+    el.querySelector("h3 span").textContent=name; el.querySelector(".tag").textContent=st+" · "+g.docs.length+" doc.";
+    el.querySelector(".small").textContent="Falta: "+g.docs.join(" · "); el.querySelector(".msg").textContent=msg;
+    el.querySelector("button").onclick=e=>{navigator.clipboard.writeText(msg).then(()=>{e.target.textContent="✓ Copiado";setTimeout(()=>e.target.textContent="Copiar mensaje",1500);});};
+    $("board").appendChild(el);
+  }
+  $("out").classList.remove("hide"); preview(list); $("out").scrollIntoView({behavior:"smooth"});
+}
+function aggregate(list){
+  const cats={}; rows.forEach(r=>{const k=cat(r.d);cats[k]=(cats[k]||0)+1;});
+  const ws=list.map(([,g])=>g.worst).filter(v=>v!=null), late=ws.filter(v=>v>0);
+  const chans=new Set(); rows.forEach(r=>r.ch&&chans.add(r.ch.toLowerCase()));
+  return {v:1,clientes:list.length,documentos:rows.length,por_tipo:cats,clientes_con_retraso:late.length,
+    retraso_medio_dias:late.length?Math.round(late.reduce((a,b)=>a+b,0)/late.length):0,canales_distintos:chans.size,
+    tamano_despacho:$("size").value||null,provincia:$("prov").value.trim()||null,mes:new Date().toISOString().slice(0,7)};
+}
+let lastList=[]; function preview(list){ if(list) lastList=list; $("prev").textContent=JSON.stringify(aggregate(lastList),null,2); }
+$("size").onchange=()=>preview(); $("prov").oninput=()=>preview();
+
+$("send").onclick=async()=>{
+  const payload={};
+  if($("optin").checked) payload.datos=aggregate(lastList);
+  const em=$("email").value.trim();
+  if($("optlead").checked){ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("sent").textContent="Revisa el correo.";return;} payload.lead={email:em,despacho:$("desp").value.trim()||null,tamano:$("size").value||null,provincia:$("prov").value.trim()||null,consentimiento:new Date().toISOString()}; }
+  if(!payload.datos&&!payload.lead){$("sent").textContent="Marca al menos una casilla.";return;}
+  if(!ENDPOINT){$("sent").textContent="Gracias. (Versión de prueba: aún no se envía nada.)";return;}
+  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); $("sent").innerHTML=r.ok?'<span class="ok">✓ Recibido. ¡Gracias!</span>':"No se ha podido enviar. Prueba más tarde.";}
+  catch{$("sent").textContent="No se ha podido enviar. Prueba más tarde.";}
+};
+
+const dz=$("drop"); dz.onclick=()=>$("file").click(); $("file").onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("on");}; dz.ondragleave=()=>dz.classList.remove("on");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");e.dataTransfer.files[0]&&readFile(e.dataTransfer.files[0]);};
+$("go").onclick=()=>{ if($("paste").value.trim()){rows=fromPaste($("paste").value); if(!rows.length){$("err").textContent="Formato: Cliente ; Documento ; Fecha";return;} $("err").textContent="";} render(); if(!rows.length) $("err").textContent="Arrastra un Excel o pega tu lista primero."; };
+$("demo").onclick=()=>{
+  const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES");};
+  $("paste").value=[`Fontanería Juan ; Facturas emitidas 4T ; ${d(-6)}`,`Fontanería Juan ; Tiques de gastos de octubre ; ${d(-6)}`,`Carmen López ; Factura de la luz ; ${d(3)}`,`Bar Ramón ; Extracto bancario de diciembre ; ${d(-12)}`,`Bar Ramón ; Nóminas de diciembre ; ${d(-12)}`,`Kevin Estudio ; Contrato de alquiler ; ${d(20)}`].join("\n");
+  $("firma").value||($("firma").value="Marta"); $("go").click();
+};
+</script>
+</body></html>

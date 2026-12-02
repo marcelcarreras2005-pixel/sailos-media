@@ -182,7 +182,7 @@ $("go").onclick=()=>{ if($("paste").value.trim()){rows=fromPaste($("paste").valu
 $("demo").onclick=()=>{
   const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES");};
   $("paste").value=[`Fontanería Juan ; Facturas emitidas 4T ; ${d(-6)}`,`Fontanería Juan ; Tiques de gastos de octubre ; ${d(-6)}`,`Carmen López ; Factura de la luz ; ${d(3)}`,`Bar Ramón ; Extracto bancario de diciembre ; ${d(-12)}`,`Bar Ramón ; Nóminas de diciembre ; ${d(-12)}`,`Kevin Estudio ; Contrato de alquiler ; ${d(20)}`].join("\n");
-  $("firma").value||($("firma").value="Marta"); $("go").click();
+  $("firma").value||($("firma").value="Marta"); $("fecha").value||($("fecha").value="jueves 21 de enero"); $("canal").value||($("canal").value="este WhatsApp"); $("go").click();
 };
 </script>
 </body></html>

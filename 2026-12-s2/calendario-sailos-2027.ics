@@ -1,0 +1,134 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SailOS//Calendario 2027//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:SailOS · Pedir papeles 2027
+BEGIN:VEVENT
+UID:sailos-4T2026-0@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:4T 2026 · Mensaje 1: pedir lista cerrada con fecha
+DESCRIPTION:Plazo general de presentación: 30 de enero (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-4T2026-1@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:4T 2026 · Mensaje 2: recordar solo lo que falta
+DESCRIPTION:Plazo general de presentación: 30 de enero (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-4T2026-2@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:4T 2026 · Mensaje 3: consecuencia clara
+DESCRIPTION:Plazo general de presentación: 30 de enero (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-4T2026-3@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:4T 2026 · Llamar a quien aún no ha mandado nada
+DESCRIPTION:Plazo general de presentación: 30 de enero (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-1T2027-0@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:1T 2027 · Mensaje 1: pedir lista cerrada con fecha
+DESCRIPTION:Plazo general de presentación: 20 de abril (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-1T2027-1@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:1T 2027 · Mensaje 2: recordar solo lo que falta
+DESCRIPTION:Plazo general de presentación: 20 de abril (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-1T2027-2@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:1T 2027 · Mensaje 3: consecuencia clara
+DESCRIPTION:Plazo general de presentación: 20 de abril (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-1T2027-3@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:1T 2027 · Llamar a quien aún no ha mandado nada
+DESCRIPTION:Plazo general de presentación: 20 de abril (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-2T2027-0@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:2T 2027 · Mensaje 1: pedir lista cerrada con fecha
+DESCRIPTION:Plazo general de presentación: 20 de julio (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-2T2027-1@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:2T 2027 · Mensaje 2: recordar solo lo que falta
+DESCRIPTION:Plazo general de presentación: 20 de julio (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-2T2027-2@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:2T 2027 · Mensaje 3: consecuencia clara
+DESCRIPTION:Plazo general de presentación: 20 de julio (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-2T2027-3@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:2T 2027 · Llamar a quien aún no ha mandado nada
+DESCRIPTION:Plazo general de presentación: 20 de julio (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-3T2027-0@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:3T 2027 · Mensaje 1: pedir lista cerrada con fecha
+DESCRIPTION:Plazo general de presentación: 20 de octubre (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-3T2027-1@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:3T 2027 · Mensaje 2: recordar solo lo que falta
+DESCRIPTION:Plazo general de presentación: 20 de octubre (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-3T2027-2@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+SUMMARY:3T 2027 · Mensaje 3: consecuencia clara
+DESCRIPTION:Plazo general de presentación: 20 de octubre (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+BEGIN:VEVENT
+UID:sailos-3T2027-3@sailos.es
+DTSTAMP:20261202T120000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:3T 2027 · Llamar a quien aún no ha mandado nada
+DESCRIPTION:Plazo general de presentación: 20 de octubre (confírmalo en el calendario del contribuyente de la AEAT). Plantillas: sailos.es
+END:VEVENT
+END:VCALENDAR
